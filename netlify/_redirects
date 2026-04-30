@@ -1,0 +1,16 @@
+# Netlify redirects for Next.js
+# This file is processed by Netlify's build system
+
+# API routes - serverless functions
+/api/*  /.netlify/functions/nextjs  200
+
+# Static files
+/_next/static/*  /_next/static/:splat  200
+/_next/data/*    /_next/data/:splat    200
+
+# Public files
+/favicon.ico  /favicon.ico  200
+/robots.txt   /robots.txt   200
+
+# SPA fallback - all remaining routes go to index.html
+/*  /index.html  200
