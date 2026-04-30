@@ -1,12 +1,27 @@
 'use client'
 
 import { cn } from '@/lib/utils'
-import { Event } from '@prisma/client'
 import { Calendar, MapPin, Users } from 'lucide-react'
 import Link from 'next/link'
 
 interface EventCardProps {
-  event: Event & { _count?: { guests: number } }
+  event: {
+    id: string
+    title: string
+    slug: string
+    description?: string | null
+    date: Date | string
+    time?: string
+    location: string
+    mapUrl?: string | null
+    template: string
+    coverImage?: string | null
+    customColors?: string | null
+    status: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    _count?: { guests: number }
+  }
 }
 
 export function EventCard({ event }: EventCardProps) {

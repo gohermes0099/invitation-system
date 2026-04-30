@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "npm install && npx prisma generate && next build",
+    "build": "npx prisma@5.16.1 generate && next build",
     "build:local": "prisma generate && next build",
     "start": "next start",
     "lint": "next lint",
@@ -13,14 +13,11 @@
     "db:studio": "prisma studio",
     "postinstall": "prisma generate"
   },
-  "netlify": {
-    "nextjsAppDir": true
-  },
   "dependencies": {
     "next": "14.2.5",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "@prisma/client": "^5.16.1",
+    "@prisma/client": "5.16.1",
     "next-auth": "^5.0.0-beta.19",
     "@auth/prisma-adapter": "^2.4.1",
     "bcryptjs": "^2.4.3",
@@ -32,10 +29,12 @@
     "tailwind-merge": "^2.4.0",
     "sonner": "^1.5.0",
     "date-fns": "^3.6.0",
-    "zod": "^3.23.8"
+    "zod": "^3.23.8",
+    "framer-motion": "^11.3.0",
+    "lenis": "^1.1.0"
   },
   "devDependencies": {
-    "prisma": "^5.16.1",
+    "prisma": "5.16.1",
     "typescript": "^5.5.3",
     "@types/node": "^20.14.10",
     "@types/react": "^18.3.3",

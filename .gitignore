@@ -1,44 +1,40 @@
 # Dependencies
 node_modules/
-.pnp
-.pnp.js
 
-# Build
+# Build outputs
 .next/
 out/
-build/
 dist/
+build/
 
-# Database
-*.db
-*.db-journal
+# Netlify
+.netlify/
 
 # Environment
 .env
 .env.local
-.env.development.local
-.env.test.local
-.env.production.local
-
-# IDE
-.vscode/
-.idea/
-*.swp
-*.swo
+.env.*.local
 
 # OS
 .DS_Store
 Thumbs.db
 
-# Debug
+# Logs
+*.log
 npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
 
 # Prisma
-prisma/*.db
-prisma/*.db-journal
+prisma/migrations/**/migration_lock.toml
 
-# Misc
-*.log
-.vercel
+# Uploads
+public/uploads/

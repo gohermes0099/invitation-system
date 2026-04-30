@@ -12,49 +12,81 @@ model User {
   email     String   @unique
   password  String
   name      String?
-  plan      String   @default("free")
-  events    Event[]
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+
+  @@map("users")
 }
 
-model Event {
-  id            String   @id @default(cuid())
-  userId        String
-  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  title         String
-  slug          String   @unique
-  description   String?
-  date          DateTime
-  time          String
-  location      String
-  mapUrl        String?
-  template      String   @default("classic")
-  coverImage    String?
-  customColors  String?
-  status        String   @default("draft")
-  guests        Guest[]
-  createdAt     DateTime @default(now())
-  updatedAt     DateTime @updatedAt
+model Invitation {
+  id              String    @id @default(cuid())
+  slug            String    @unique
+  templateId      String
 
-  @@index([userId])
-  @@index([slug])
+  // Names & Event
+  names           String
+  eventTitle      String
+  formattedDate   String
+  targetDate      DateTime?
+  dressCode       String?
+
+  // Media
+  heroImage       String?
+  photos          String[]
+  music           String?
+
+  // Content
+  personalMessage String?
+  hostName        String?
+
+  // Location
+  locationName    String?
+  locationAddress String?
+  locationUrl     String?
+
+  // RSVP
+  rsvpEnabled     Boolean   @default(true)
+  rsvpDeadline    DateTime?
+
+  // Status
+  status          InvitationStatus @default(DRAFT)
+  views           Int        @default(0)
+
+  // Timestamps
+  createdAt       DateTime   @default(now())
+  updatedAt       DateTime   @updatedAt
+
+  // Relations
+  rsvps           RSVP[]
+
+  @@map("invitations")
 }
 
-model Guest {
-  id          String    @id @default(cuid())
-  eventId     String
-  event       Event     @relation(fields: [eventId], references: [id], onDelete: Cascade)
-  name        String
-  email       String?
-  phone       String?
-  token       String    @unique @default(cuid())
-  status      String    @default("pending")
-  rsvpData    Json?
-  checkedInAt DateTime?
-  createdAt   DateTime  @default(now())
-  updatedAt   DateTime  @updatedAt
+model RSVP {
+  id                  String    @id @default(cuid())
+  invitationId        String
+  invitation          Invitation @relation(fields: [invitationId], references: [id], onDelete: Cascade)
 
-  @@index([eventId])
-  @@index([token])
+  guestName           String
+  guestEmail          String
+  attendance          Attendance
+  numberOfGuests      Int       @default(1)
+  dietaryRestrictions String?
+  songSuggestion      String?
+
+  createdAt           DateTime  @default(now())
+
+  @@map("rsvps")
+}
+
+enum InvitationStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+enum Attendance {
+  YES
+  NO
+  MAYBE
 }

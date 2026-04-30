@@ -17,12 +17,16 @@ import {
 
 interface Guest {
   id: string
+  eventId: string
   name: string
   email: string | null
   phone: string | null
   token: string
   status: string
-  checkedInAt: string | null
+  rsvpData: unknown | null
+  checkedInAt: string | Date | null
+  createdAt: string | Date
+  updatedAt: string | Date
 }
 
 interface Event {

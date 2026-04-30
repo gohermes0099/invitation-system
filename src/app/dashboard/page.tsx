@@ -10,12 +10,20 @@ import { Plus, QrCode, LogOut, Users, Calendar, TrendingUp } from 'lucide-react'
 
 interface Event {
   id: string
+  userId: string
   title: string
   slug: string
-  date: string
+  description: string | null
+  date: Date | string
+  time: string
   location: string
-  status: string
+  mapUrl: string | null
   template: string
+  coverImage: string | null
+  customColors: string | null
+  status: string
+  createdAt: Date | string
+  updatedAt: Date | string
   _count: { guests: number }
 }
 

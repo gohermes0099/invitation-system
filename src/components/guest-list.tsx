@@ -1,10 +1,23 @@
 'use client'
 
-import { useEffect, useState } from 'react'
-import { Guest } from '@prisma/client'
-import { Check, X, Mail, Phone, MoreVertical } from 'lucide-react'
+import { useState } from 'react'
+import { Check, X, Mail, Phone } from 'lucide-react'
 import { Button } from './ui/button'
 import { cn } from '@/lib/utils'
+
+interface Guest {
+  id: string
+  eventId: string
+  name: string
+  email: string | null
+  phone: string | null
+  token: string
+  status: string
+  rsvpData?: unknown | null
+  checkedInAt?: string | Date | null
+  createdAt?: string | Date
+  updatedAt?: string | Date
+}
 
 interface GuestListProps {
   eventId: string
